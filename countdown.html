@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown to 2027</title>
+
+<!-- Flipdown CSS from GitHub CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/PButcher/flipdown/dist/flipdown.min.css">
+
+<style>
+  /* Full-page dark background with an image */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+    background-blend-mode: darken;
+    background-color: #000;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Container for countdown */
+  #countdown-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px #ffcc00;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    letter-spacing: 2px;
+  }
+
+  
+  /* FlipDown single-line horizontal layout */
+  .flipdown {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+  }
+
+  .flipdown__rotor-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .flipdown__rotor {
+    width: 65px !important;
+    height: 85px !important;
+    min-width: 65px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .flipdown__rotor__digit {
+    font-size: 2.8rem !important;
+    line-height: 1 !important;
+  }
+
+  .flipdown__label {
+    font-size: 0.85rem !important;
+    margin-top: 8px !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+  }
+
+  /* Popup end message */
+  #end-popup {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 2rem;
+    box-shadow: 0px 0px 20px #ffdd00;
+    transition: transform 0.5s ease;
+    z-index: 10;
+  }
+
+  #end-popup.show {
+    display: block;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Animated popping stars */
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(2); }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="countdown-container">
+  <h1>Every second brings the future closer</h1>
+  <div id="flipdown" class="flipdown"></div>
+</div>
+
+<div id="end-popup">Vision turns time into opportunity</div>
+
+<!-- Stars background (JS will generate stars) -->
+<script>
+  function createStars(count) {
+    for (let i = 0; i < count; i++) {
+      let star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = (2 + Math.random() * 3) + 's';
+      document.body.appendChild(star);
+    }
+  }
+  createStars(100);
+</script>
+
+<!-- Flipdown JS -->
+<script src="https://cdn.jsdelivr.net/gh/PButcher/flipdown/dist/flipdown.min.js"></script>
+
+<script>
+  // Set countdown target: Jan 1, 2027 00:00:00
+  const target = new Date('2027-01-01T00:00:00Z').getTime() / 1000;
+
+  const flipdown = new FlipDown(target, {
+    theme: 'dark'
+  })
+    .start()
+    .ifEnded(() => {
+      document.getElementById('end-popup').classList.add('show');
+    });
+</script>
+
+</body>
+</html>
